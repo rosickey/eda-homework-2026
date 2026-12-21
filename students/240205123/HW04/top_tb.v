@@ -6,13 +6,15 @@ module top_tb;
     reg b;
     reg c;
     reg d;
+    reg en;
+    reg reset;
     wire [9:0] q;
     integer i;
     integer errors;
     reg [9:0] expected_q;
 
     clk_gen u_clk_gen (clk);
-    cd4028 u_cd4028 (a, b, c, d, q);
+    cd4028 u_cd4028 (a, b, c, d, en, reset, q);
 
     task check_output;
         input [9:0] wanted_q;
@@ -29,6 +31,8 @@ module top_tb;
 
     initial begin
         errors = 0;
+        en = 1'b1;
+        reset = 1'b0;
         $dumpfile("top_tb.vcd");
         $dumpvars(0, top_tb);
 
@@ -42,6 +46,15 @@ module top_tb;
                 expected_q = 10'b0000000000;
             check_output(expected_q);
         end
+
+        en = 1'b0;
+        #1;
+        check_output(10'b0000000000);
+
+        en = 1'b1;
+        reset = 1'b1;
+        #1;
+        check_output(10'b0000000000);
 
         if (errors == 0)
             $display("--- all CD4028 tests passed ---");

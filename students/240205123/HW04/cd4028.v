@@ -5,13 +5,16 @@ module cd4028 (
     input b,
     input c,
     input d,
+    input en,
+    input reset,
     output [9:0] q
 );
     wire [3:0] bcd;
 
     assign bcd = {d, c, b, a};
 
-    assign q = (bcd == 4'd0)  ? 10'b0000000001 :
+    assign q = (!en || reset) ? 10'b0000000000 :
+               (bcd == 4'd0)  ? 10'b0000000001 :
                (bcd == 4'd1)  ? 10'b0000000010 :
                (bcd == 4'd2)  ? 10'b0000000100 :
                (bcd == 4'd3)  ? 10'b0000001000 :
