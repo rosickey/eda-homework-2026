@@ -1,11 +1,11 @@
 `timescale 1ns/1ps
 
-module cd4028(A, B, C, D, en, Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9);
-    input A, B, C, D, en;
+module cd4028(A, B, C, D, en, reset, Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9);
+    input A, B, C, D, en, reset;
     output Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9;
     reg [9:0] q;
 
-    assign {Q9, Q8, Q7, Q6, Q5, Q4, Q3, Q2, Q1, Q0} = en ? q : 10'b0;
+    assign {Q9, Q8, Q7, Q6, Q5, Q4, Q3, Q2, Q1, Q0} = (en && !reset) ? q : 10'b0;
     always @(*)
     begin
         case ({D, C, B, A})
