@@ -1,32 +1,29 @@
 module top_tb;
-    reg [3:0] bcd;
-    reg en, reset;
     wire clk;
+    reg reset;
+    reg [3:0] bcd;
     wire [9:0] q;
 
-    clk_gen u_clk(clk);
-    cd4028 u_decoder(
-        bcd[0], bcd[1], bcd[2], bcd[3], en, reset,
-        q[0], q[1], q[2], q[3], q[4],
-        q[5], q[6], q[7], q[8], q[9]
-    );
+    clk_gen u_clk_gen (clk);
+    cd4028 u_cd4028 (bcd[0], bcd[1], bcd[2], bcd[3], q);
 
-    always @(negedge clk)
+    initial
     begin
-        if(bcd < 15)
-            bcd <= bcd + 1;
+        $dumpfile("wave.vcd");
+        $dumpvars(0, top_tb);
+        bcd = 4'd0;
+        reset = 1;
+        #25;
+        reset = 0;
+        #5000;
+        $finish;
     end
 
-    initial begin
-        $dumpfile("done.vcd");
-        $dumpvars();
-        bcd = 0;
-        en = 1;
-        reset = 0;
-        #90 en = 0;
-        #20 en = 1;
-        #40 reset = 1;
-        #20 reset = 0;
-        #200 $finish;
+    always@(posedge clk)
+    begin
+        if(reset)
+            bcd <= 4'd0;
+        else
+            bcd <= bcd + 1'b1;
     end
 endmodule
