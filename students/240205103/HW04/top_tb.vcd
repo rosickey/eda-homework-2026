@@ -1,0 +1,230 @@
+$date
+	Mon Dec 21 10:51:08 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module top_tb $end
+$var wire 10 ! q [9:0] $end
+$var wire 1 " clk $end
+$var reg 1 # a $end
+$var reg 1 $ b $end
+$var reg 1 % c $end
+$var reg 1 & d $end
+$var reg 10 ' expected_q [9:0] $end
+$var integer 32 ( errors [31:0] $end
+$var integer 32 ) i [31:0] $end
+$scope module u_cd4028 $end
+$var wire 1 # a $end
+$var wire 1 $ b $end
+$var wire 1 % c $end
+$var wire 1 & d $end
+$var wire 10 * q [9:0] $end
+$var wire 4 + bcd [3:0] $end
+$upscope $end
+$scope module u_clk_gen $end
+$var reg 1 " clk $end
+$upscope $end
+$scope task check_output $end
+$var reg 10 , wanted_q [9:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx ,
+b0 +
+b1 *
+b0 )
+b0 (
+bx '
+0&
+0%
+0$
+0#
+0"
+b1 !
+$end
+#10
+1"
+#11
+b10 !
+b10 *
+b1 +
+1#
+b1 )
+b1 ,
+b1 '
+#20
+0"
+#30
+1"
+#31
+b100 !
+b100 *
+1$
+b10 +
+0#
+b10 )
+b10 ,
+b10 '
+#40
+0"
+#50
+1"
+#51
+b1000 !
+b1000 *
+b11 +
+1#
+b11 )
+b100 ,
+b100 '
+#60
+0"
+#70
+1"
+#71
+b10000 !
+b10000 *
+1%
+0$
+b100 +
+0#
+b100 )
+b1000 ,
+b1000 '
+#80
+0"
+#90
+1"
+#91
+b100000 !
+b100000 *
+b101 +
+1#
+b101 )
+b10000 ,
+b10000 '
+#100
+0"
+#110
+1"
+#111
+b1000000 !
+b1000000 *
+1$
+b110 +
+0#
+b110 )
+b100000 ,
+b100000 '
+#120
+0"
+#130
+1"
+#131
+b10000000 !
+b10000000 *
+b111 +
+1#
+b111 )
+b1000000 ,
+b1000000 '
+#140
+0"
+#150
+1"
+#151
+b100000000 !
+b100000000 *
+1&
+0%
+0$
+b1000 +
+0#
+b1000 )
+b10000000 ,
+b10000000 '
+#160
+0"
+#170
+1"
+#171
+b1000000000 !
+b1000000000 *
+b1001 +
+1#
+b1001 )
+b100000000 ,
+b100000000 '
+#180
+0"
+#190
+1"
+#191
+b0 !
+b0 *
+1$
+b1010 +
+0#
+b1010 )
+b1000000000 ,
+b1000000000 '
+#200
+0"
+#210
+1"
+#211
+b1011 +
+1#
+b1011 )
+b0 ,
+b0 '
+#220
+0"
+#230
+1"
+#231
+1%
+0$
+b1100 +
+0#
+b1100 )
+#240
+0"
+#250
+1"
+#251
+b1101 +
+1#
+b1101 )
+#260
+0"
+#270
+1"
+#271
+1$
+b1110 +
+0#
+b1110 )
+#280
+0"
+#290
+1"
+#291
+b1111 +
+1#
+b1111 )
+#300
+0"
+#310
+1"
+#311
+b10000 )
