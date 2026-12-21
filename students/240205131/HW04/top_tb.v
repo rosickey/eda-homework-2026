@@ -21,6 +21,12 @@ module top_tb;
 		inhibit = 0;
 		$dumpfile("top_tb.vcd");
 		$dumpvars();
-		#400 $finish;
+		#320 reset = 1;
+		#40 reset = 0;
+		inhibit = 1;
+		#40 reset = 1;
+		#40 reset = 0;
+		#40 inhibit = 0;
+		#220 $finish;
 	end
 endmodule
