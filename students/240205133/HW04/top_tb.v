@@ -4,28 +4,17 @@ wire clk;
 reg [3:0] cnt;
 wire [9:0] Y;
 
-
-clk_gen u_clk(
-    .clk(clk)
-);
-
+clk_gen u_clk (clk);
 
 always @(posedge clk)
 begin
-    if(cnt == 4'd9)
+    if (cnt == 4'd9)
         cnt <= 4'd0;
     else
         cnt <= cnt + 4'd1;
 end
 
-
-cd4028 u_dec(
-    .D(cnt[3]),
-    .C(cnt[2]),
-    .B(cnt[1]),
-    .A(cnt[0]),
-    .Y(Y)
-);
+cd4028 u_dec (cnt[3], cnt[2], cnt[1], cnt[0], Y);
 
 initial
 begin
