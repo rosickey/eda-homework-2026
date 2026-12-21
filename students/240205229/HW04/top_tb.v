@@ -1,57 +1,84 @@
-module cd4028_tb;
-	reg  [3:0] bcd;
-	wire [9:0] y;
-	wire clk;
-	integer i;
-	integer err;
+`timescale 1ns/1ps
 
-	clk_gen u_clk (clk);
-	cd4028 u_dec (bcd[0],bcd[1],bcd[2],bcd[3],y);	// bcd[0] 接 a0 ... bcd[3] 接 a3
+module top_tb;
 
-	function [9:0] expect_y;
-		input [3:0] v;
-		begin
-			if(v<10)
-				expect_y=10'b0000_0000_01<<v;
-			else
-				expect_y=10'b0;
-		end
-	endfunction
+    reg A,B,C,D;
+    wire [9:0] q;
+    wire clk;
 
-	initial begin
-		$dumpfile("wave.vcd");
-		$dumpvars();
-		err=0;
+    integer i;
+    integer errors;
+    integer checks;
 
-		$display( );
-		for(i=0;i<16;i=i+1)
-		begin
-			bcd=i;				// i 是 integer, 赋值时自动截成低 4 位
-			#20;
-			if(y!==expect_y(bcd))
-			begin
-				err=err+1;
-				$display("ERROR: bcd=%b -> y=%b, 期望 %b",bcd,y,expect_y(bcd));
-			end
-			else
-				$display("OK   : bcd=%0d (%b) -> y=%b",bcd,bcd,y);
-		end
+    clk_gen u_clk(clk);
+    cd4028 uut(A,B,C,D,q);
 
-		$display( );
-		bcd=4'd0;
-		#20;
-		for(i=0;i<10;i=i+1)
-		begin
-			@(posedge clk);
-			bcd=bcd+1'b1;
-			#5 $display("clk@%0t : bcd=%b -> y=%b",$time,bcd,y);
-		end
+    function [9:0] expected_q;
+        input [3:0] code;
+        begin
+            case (code)
+                4'd0: expected_q = 10'b0000_0000_01;
+                4'd1: expected_q = 10'b0000_0000_10;
+                4'd2: expected_q = 10'b0000_0001_00;
+                4'd3: expected_q = 10'b0000_0010_00;
+                4'd4: expected_q = 10'b0000_0100_00;
+                4'd5: expected_q = 10'b0000_1000_00;
+                4'd6: expected_q = 10'b0001_0000_00;
+                4'd7: expected_q = 10'b0010_0000_00;
+                4'd8: expected_q = 10'b0100_0000_00;
+                4'd9: expected_q = 10'b1000_0000_00;
+                default: expected_q = 10'b0000_0000_00;
+            endcase
+        end
+    endfunction
 
-		if(err==0)
-			$display( );
-		else
-			$display( );
+    task check_code;
+        input [3:0] code;
+        reg [9:0] exp;
+        begin
+            {D,C,B,A} = code;
+            #1;
+            exp = expected_q(code);
+            checks = checks + 1;
 
-		$finish;
-	end
+            if (q !== exp) begin
+                errors = errors + 1;
+                $display("[%0t] FAIL  DCBA=%b  q=%b  expected=%b",
+                         $time, code, q, exp);
+            end else begin
+                $display("[%0t] PASS  DCBA=%b  q=%b",
+                         $time, code, q);
+            end
+        end
+    endtask
+
+    initial begin
+        $timeformat(-9, 0, " ns", 8);
+        $dumpfile("done.vcd");
+        $dumpvars(0, top_tb);
+
+        errors = 0;
+        checks = 0;
+
+        check_code(4'd0);
+
+        for (i = 1; i < 16; i = i + 1) begin
+            @(negedge clk);
+            check_code(i[3:0]);
+        end
+
+        @(negedge clk);
+
+        $display("--------------------------------------------------");
+        $display("Tests run: %0d, errors: %0d", checks, errors);
+
+        if (errors != 0) begin
+            $display("CD4028 TEST FAILED");
+            $fatal(1, "CD4028 test failed with %0d error(s)", errors);
+        end else begin
+            $display("CD4028 TEST PASSED");
+            $finish;
+        end
+    end
+
 endmodule
