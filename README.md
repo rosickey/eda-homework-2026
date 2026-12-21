@@ -1,4 +1,5 @@
 # EDA原理及应用 — 课程作业提交说明
+（16周后允许提交新PR。有任何问题查看教师课表到指定教室，或者每周一、五中午时间段到G310答疑）
 
 课程仓库：[rosickey/eda-homework-2026](https://github.com/rosickey/eda-homework-2026)
 
@@ -10,43 +11,22 @@
 
 > [第一次提交成绩](https://github.com/rosickey/eda-homework-2026/tree/main/grades/registration-grades.md)
 
-
 ## [第一次作业](https://github.com/rosickey/eda-homework-2026/tree/main/assignments/HW01)
 
 > [HW01成绩](https://github.com/rosickey/eda-homework-2026/tree/main/grades/HW01-grades.md)
 
-
 ## [第二次作业](https://github.com/rosickey/eda-homework-2026/tree/main/assignments/HW02)
+
+> [HW02成绩](https://github.com/rosickey/eda-homework-2026/tree/main/grades/HW02-grades.md)
+
+## [第三次作业](https://github.com/rosickey/eda-homework-2026/tree/main/assignments/HW03)
+
+> [HW03成绩](https://github.com/rosickey/eda-homework-2026/tree/main/grades/HW03-grades.md)
 
 - 1.作业严格按照文件名规则提交！
 - 2.代码风格严格按照课本统一标准。例如，不能使用“.” .clk这种形式表示参量
 - 3.不符合merge合并都已经reverse撤销
 - 4.请严格按照上述要求修改，检查后，再次慎重提交PR
-
-## 未通过的 PR
-
-| PR | 学号 | 姓名 | 作业 | 原因 |
-| --- | --- | --- | --- | --- |
-| 604 | 240205245 | 林皓伟 | HW01 | 文件名不在 HW01.allowed_files 列表中（重命名原路径也须符合）：students/240205245/HW01/top_tp.v |
-| 607 | 240205138 | 高好山 | HW01 | 来源分支必须是本人的九位学号，不能使用 main、patch-1 或 HW01 等分支 |
-| 609 | 240205212 | 刘根福 | HW01 | 来源分支必须是本人的九位学号，不能使用 main、patch-1 或 HW01 等分支 |
-| 610 | 240205204 | 刘依娜 | HW01 | 文件名不在 HW01.allowed_files 列表中（重命名原路径也须符合）：students/240205204/HW01/1.png |
-| 614 | 240205241 | 宋瑞明 | HW01 | 来源分支必须是本人的九位学号，不能使用 main、patch-1 或 HW01 等分支 |
-| 621 | 240205211 | 庾源秀 | HW01 | 文件名不在 HW01.allowed_files 列表中（重命名原路径也须符合）：students/240205211/HW01/test_led.v |
-| 623 | 240205427 | 谭钰 | HW01 | 未选择的作业目录或非作业路径：students/240205427/cd4017.v |
-
-## HW01 未提交
-
-| 学号 | 学号 | 学号 | 学号 |
-| --- | --- | --- | --- |
-| 230205427 | 240104307 | 240205140 | 240205201 |
-| 240205213 | 240205214 | 240205215 | 240205221 |
-| 240205228 | 240205235 | 240205242 | 240205312 |
-| 240205316 | 240205323 | 240205326 | 240205327 |
-| 240205336 | 240205345 | 240205403 | 240205417 |
-| 240205422 | 240205428 | 240205433 | 240205437 |
-| 240205441 | 240205442 | 240205446 | 248205501 |
-| 248205503 |  |  |  |
 
 ## 一、必须遵守的规则
 
@@ -159,6 +139,8 @@ git config --global user.email
 `user.name` 是提交记录中的署名，不是 GitHub 登录操作。填写别人名字不能改变实际登录账号，也不能代替 `.student.yml` 的身份注册。
 
 使用机房共用电脑时，建议在 Clone 后进入仓库，将上述 `--global` 改成 `--local`，只设置当前仓库；使用完毕注意退出账号，不留下个人凭据。
+
+**下述和上述作业提交的操作，也可完全依赖github的网页在线操作，不需要使用Git相关指令（不建议）**
 
 ## 三、第一次提交：注册学号与 GitHub 用户名
 
