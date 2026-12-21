@@ -1,4 +1,5 @@
 # EDA原理及应用 — 课程作业提交说明
+（16周后允许提交新PR。有任何问题查看教师课表到指定教室，或者每周一、五中午时间段到G310答疑）
 
 课程仓库：[rosickey/eda-homework-2026](https://github.com/rosickey/eda-homework-2026)
 
@@ -10,11 +11,9 @@
 
 > [第一次提交成绩](https://github.com/rosickey/eda-homework-2026/tree/main/grades/registration-grades.md)
 
-
 ## [第一次作业](https://github.com/rosickey/eda-homework-2026/tree/main/assignments/HW01)
 
 > [HW01成绩](https://github.com/rosickey/eda-homework-2026/tree/main/grades/HW01-grades.md)
-
 
 ## [第二次作业](https://github.com/rosickey/eda-homework-2026/tree/main/assignments/HW02)
 
@@ -22,6 +21,7 @@
 
 ## [第三次作业](https://github.com/rosickey/eda-homework-2026/tree/main/assignments/HW03)
 
+> [HW03成绩](https://github.com/rosickey/eda-homework-2026/tree/main/grades/HW03-grades.md)
 
 - 1.作业严格按照文件名规则提交！
 - 2.代码风格严格按照课本统一标准。例如，不能使用“.” .clk这种形式表示参量
@@ -139,6 +139,8 @@ git config --global user.email
 `user.name` 是提交记录中的署名，不是 GitHub 登录操作。填写别人名字不能改变实际登录账号，也不能代替 `.student.yml` 的身份注册。
 
 使用机房共用电脑时，建议在 Clone 后进入仓库，将上述 `--global` 改成 `--local`，只设置当前仓库；使用完毕注意退出账号，不留下个人凭据。
+
+**下述和上述作业提交的操作，也可完全依赖github的网页在线操作，不需要使用Git相关指令（不建议）**
 
 ## 三、第一次提交：注册学号与 GitHub 用户名
 
