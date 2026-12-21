@@ -47,14 +47,38 @@ module top_tb;
             check_output(expected_q);
         end
 
-        en = 1'b0;
+        {d, c, b, a} = 4'd3;
+        en = 1'b1;
+        reset = 1'b0;
+        repeat (2) begin
+            @(posedge clk);
+            #1;
+            check_output(10'b0000001000);
+        end
+
+        reset = 1'b1;
+        repeat (2) begin
+            @(posedge clk);
+            #1;
+            check_output(10'b0000000000);
+        end
+
+        reset = 1'b0;
+        @(posedge clk);
         #1;
-        check_output(10'b0000000000);
+        check_output(10'b0000001000);
+
+        en = 1'b0;
+        repeat (2) begin
+            @(posedge clk);
+            #1;
+            check_output(10'b0000000000);
+        end
 
         en = 1'b1;
-        reset = 1'b1;
+        @(posedge clk);
         #1;
-        check_output(10'b0000000000);
+        check_output(10'b0000001000);
 
         if (errors == 0)
             $display("--- all CD4028 tests passed ---");
