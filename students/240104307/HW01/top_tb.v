@@ -1,29 +1,24 @@
-module tb_top;
-wire clk_sig;
-wire [9:0] q;
-wire l1,l2,l3,l4,l5,l6,l7,l8;
-reg rst;
-clk_gen u_clk(clk_sig);
-cd4017 u_cd4017(
-    .clk(clk_sig),
-    .rst(rst),
-    .inh(1'b0),
-    .q(q)
-);
-led_cathode u_led0(.square_in(q[0]), .led(l1));
-led_cathode u_led1(.square_in(q[1]), .led(l2));
-led_cathode u_led2(.square_in(q[2]), .led(l3));
-led_cathode u_led3(.square_in(q[3]), .led(l4));
-led_cathode u_led4(.square_in(q[4]), .led(l5));
-led_cathode u_led5(.square_in(q[5]), .led(l6));
-led_cathode u_led6(.square_in(q[6]), .led(l7));
-led_cathode u_led7(.square_in(q[7]), .led(l8));
+module test_led;
+wire clk;
+reg [7:0] led_input;
+wire [7:0] led_output;
+clk_gen u_clk_gen (clk);
+led u_led0 (led_input[0], led_output[0]);
+led u_led1 (led_input[1], led_output[1]);
+led u_led2 (led_input[2], led_output[2]);
+led u_led3 (led_input[3], led_output[3]);
+led u_led4 (led_input[4], led_output[4]);
+led u_led5 (led_input[5], led_output[5]);
+led u_led6 (led_input[6], led_output[6]);
+led u_led7 (led_input[7], led_output[7]);
+always @(posedge clk)
+led_input <= {led_input[6:0], led_input[7]};
 initial begin
-    $dumpfile("wave.vcd");
-    $dumpvars(0,tb_top);
-    $monitor("t=%0t,clk_sig=%b,l1=%b,l2=%b,l3=%b,l4=%b,l5=%b,l6=%b,l7=%b,l8=%b",$time,clk_sig,l1,l2,l3,l4,l5,l6,l7,l8);
-    rst = 1'b1;
-    #20 rst = 1'b0;
-    #400 $finish;  
+    led_input = 8'b00000001;
+    $dumpfile("done");
+    $dumpvars();
+    $monitor("Time: %0d ns clk = %b LED = %b", $time, clk, led_output);
+    #200;
+    $finish;
 end
 endmodule

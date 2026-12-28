@@ -4,7 +4,7 @@ module cd4017(clk,reset,inhibit,carry_out,q);
 	output [9:0] q;
 	reg [3:0] count;
 
-	always@(posedge clk or posedge reset)
+	always@(posedge clk or posedge reset()
 	begin
 		if(reset)
 			count<= 0;
