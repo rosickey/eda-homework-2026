@@ -1,0 +1,67 @@
+[1mdiff --git a/students/248205501/HW05/DE1_SoC.v b/students/248205501/HW05/DE1_SoC.v[m
+[1mnew file mode 100644[m
+[1mindex 0000000..252ca96[m
+[1m--- /dev/null[m
+[1m+++ b/students/248205501/HW05/DE1_SoC.v[m
+[36m@@ -0,0 +1,9 @@[m
+[32m+[m[32mmodule DE1_SoC(CLOCK_50,SW,KEY_N,LEDR,HEX0_N,HEX1_N,HEX2_N,HEX3_N,HEX4_N,HEX5_N);[m
+[32m+[m[32minput CLOCK_50;input [9:0] SW;input [3:0] KEY_N;[m
+[32m+[m[32moutput [9:0] LEDR;output [6:0] HEX0_N,HEX1_N,HEX2_N,HEX3_N,HEX4_N,HEX5_N;[m
+[32m+[m[32mwire [6:0] seg;[m
+[32m+[m[32massign LEDR=SW;[m
+[32m+[m[32massign {HEX5_N,HEX4_N,HEX3_N,HEX2_N,HEX1_N}=35'h7FFFFFFFF;[m
+[32m+[m[32massign HEX0_N=~seg;[m
+[32m+[m[32mcd4511 u_cd4511(1'b0,SW[0],SW[1],SW[2],1'b0,1'b1,1'b1,seg);[m
+[32m+[m[32mendmodule[m
+\ No newline at end of file[m
+[1mdiff --git a/students/248205501/HW05/cd4511.v b/students/248205501/HW05/cd4511.v[m
+[1mnew file mode 100644[m
+[1mindex 0000000..34d497a[m
+[1m--- /dev/null[m
+[1m+++ b/students/248205501/HW05/cd4511.v[m
+[36m@@ -0,0 +1,41 @@[m
+[32m+[m[32mmodule cd4511(a,b,c,d,le,bi,lt,seg);[m
+[32m+[m[32minput a;[m
+[32m+[m[32minput b;[m
+[32m+[m[32minput c;[m
+[32m+[m[32minput d;[m
+[32m+[m[32minput le;[m
+[32m+[m[32minput bi;[m
+[32m+[m[32minput lt;[m
+[32m+[m[32moutput [6:0] seg;[m
+[32m+[m
+[32m+[m[32mreg [6:0] seg_r;[m
+[32m+[m
+[32m+[m[32malways @(*)[m
+[32m+[m[32mbegin[m
+[32m+[m[32m    if(lt==1'b0)[m
+[32m+[m[32m        seg_r=7'b1111111;[m
+[32m+[m[32m    else if(bi==1'b0)[m
+[32m+[m[32m        seg_r=7'b0000000;[m
+[32m+[m[32m    else if(le==1'b1)[m
+[32m+[m[32m        seg_r=seg_r;[m
+[32m+[m[32m    else[m
+[32m+[m[32m    begin[m
+[32m+[m[32m        case({d,c,b,a})[m
+[32m+[m[32m            4'd0: seg_r=7'b0111111;[m
+[32m+[m[32m            4'd1: seg_r=7'b0000110;[m
+[32m+[m[32m            4'd2: seg_r=7'b1011011;[m
+[32m+[m[32m            4'd3: seg_r=7'b1001111;[m
+[32m+[m[32m            4'd4: seg_r=7'b1100110;[m
+[32m+[m[32m            4'd5: seg_r=7'b1101101;[m
+[32m+[m[32m            4'd6: seg_r=7'b1111101;[m
+[32m+[m[32m            4'd7: seg_r=7'b0000111;[m
+[32m+[m[32m            4'd8: seg_r=7'b1111111;[m
+[32m+[m[32m            4'd9: seg_r=7'b1101111;[m
+[32m+[m[32m            default: seg_r=7'b0000000;[m
+[32m+[m[32m        endcase[m
+[32m+[m[32m    end[m
+[32m+[m[32mend[m
+[32m+[m
+[32m+[m[32massign seg=seg_r;[m
+[32m+[m
+[32m+[m[32mendmodule[m
+[1mdiff --git a/students/248205501/HW05/report.png b/students/248205501/HW05/report.png[m
+[1mnew file mode 100644[m
+[1mindex 0000000..5c06ac7[m
+Binary files /dev/null and b/students/248205501/HW05/report.png differ
