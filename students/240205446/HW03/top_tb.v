@@ -17,8 +17,8 @@ module top_tb;
 	begin
 		reset=1;
 		$dumpfile("top_tb.vcd");
-		$dumpvars(0,top_tb);
+		$dumpvars();
 		#25 reset=0;
-		#1995 $finish;
+		#2020 $finish;
 	end
 endmodule
