@@ -1,5 +1,4 @@
-module DE1_SoC(CLOCK_50, SW, KEY_N, LEDR, HEX0_N, HEX1_N, HEX2_N, HEX3_N, HEX4_N, HEX5_N);
-    input CLOCK_50;
+module DE1_SoC(SW, KEY_N, LEDR, HEX0_N, HEX1_N, HEX2_N, HEX3_N, HEX4_N, HEX5_N);
     input [9:0] SW;
     input [3:0] KEY_N;
     output [9:0] LEDR;
