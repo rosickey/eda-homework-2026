@@ -9,5 +9,5 @@ module DE1_SoC(LEDR);
     clk_gen u_clk(clk);
     cd4017 u_4017(clk,q[8],1'b0,carry_out,q);
 
-    assign LEDR = {2'b00,q[7:0]};
+    assign LEDR = q;
 endmodule
