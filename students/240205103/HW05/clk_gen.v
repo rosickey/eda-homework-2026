@@ -3,6 +3,6 @@ module clk_gen(clk);
 	initial
 	begin
 		clk=0;
-		forever #10 clk=~clk;
 	end
+	always #10 clk=~clk;
 endmodule
