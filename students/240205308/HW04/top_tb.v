@@ -3,11 +3,10 @@ module top_tb;
 	reg clr;
 	reg up_down;
 	wire [3:0] q;
-	wire [6:0] seg;
+	wire [6:0] seg_out;
 
 	clk_gen u_clk_gen (clk);
-	cd40110 u_cd40110 (clk, clr, up_down, q);
-	led u_led (q, seg);
+	cd40110 u_cd40110 (clk, clr, up_down, q, seg_out);
 
 	initial
 	begin
